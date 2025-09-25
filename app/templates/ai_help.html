@@ -1,0 +1,770 @@
+{% extends "base.html" %}
+{% block title %}AI Help Page - Apily{% endblock %}
+{% block extra_css %}
+        html {
+            overflow-y: hidden;
+        }
+        #chat-box {
+            height: 200px;
+            width: 66%;
+            margin-left: 17%;
+            margin-top: 30px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            :hover {
+                cursor: default;
+            }
+            background-image: linear-gradient(to right, gold, gray, whitesmoke);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .chat-box-title {
+            height: 140px;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: flex-end;
+            font-size: 70px;
+            font-family: "Microsoft Yi Baiti", sans-serif;
+        }
+        #chat-box-subtitle {
+            font-size: 11px;
+            font-family: "Microsoft YaHei UI", sans-serif;
+        }
+        #input-container {
+            background-color: #3B3D3D;
+            height: 250px;
+            width: 66%;
+            margin-left: 17%;
+        }
+        .input-container {
+            border: 1px solid darkgrey;
+            border-radius: 15px;
+        }
+        #input-text {
+            -ms-overflow-style: none;
+            background-color: transparent;
+            border: none;
+            height: 220px;
+            width: 96%;
+            margin-top: 15px;
+            margin-left: 1.6%;
+            color: white;
+            font-family: "Microsoft YaHei UI", sans-serif;
+            font-size: 15px;
+            outline: none;
+        }
+        #true-upload-btn {
+            margin-top: 55px;
+            display: none;
+            :hover {
+                cursor: default;
+            }
+        }
+        #upload-btn {
+            position: absolute;
+            background: none;
+            border: none;
+            font-size: 13px;
+            width: 50px;
+            height: 30px;
+            transition: 0.2s;
+            margin-bottom: 4px;
+            top:490px;
+            right: 303px;
+            background-image: linear-gradient(to right, gold, gray, whitesmoke);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        #upload-btn:hover {
+            cursor: pointer;
+            transform: scale(1.1);
+            color: gray;
+        }
+        #send-btn {
+            position: absolute;
+            background: none;
+            border: none;
+            font-size: 13px;
+            width: 50px;
+            height: 30px;
+            transition: 0.2s;
+            top: 490px;
+            right: 243px;
+            background-image: linear-gradient(to right, gold, gray, whitesmoke);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        #send-btn:hover {
+            cursor: pointer;
+            transform: scale(1.1);
+            color: gray;
+        }
+        #api-key-btn {
+            position: absolute;
+            background: none;
+            border: none;
+            font-size: 13px;
+            width: 200px;
+            height: 30px;
+            transition: 0.2s;
+            top: 488px;
+            left: 223px;
+            background-image: linear-gradient(to right, gold, gray, whitesmoke);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        #api-key-btn:hover {
+            cursor: pointer;
+            transform: scale(1.1);
+            color: gray;
+        }
+        
+        /* 模态框样式 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background-color: #1a1a1a;
+            border: 2px solid darkgrey;
+            border-radius: 8px;
+            width: 500px;
+            max-width: 90vw;
+            max-height: 85vh;
+            overflow-y: auto;
+            color: whitesmoke;
+            font-family: "Microsoft YaHei UI", sans-serif;
+        }
+        .modal-header {
+            background-color: #333434;
+            padding: 15px 20px;
+            border-bottom: 1px solid darkgrey;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            color: gainsboro;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+        }
+        .modal-close:hover {
+            color: white;
+        }
+        .modal-body {
+            padding: 20px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 6px;
+            color: gainsboro;
+            font-weight: bold;
+        }
+        .form-input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid darkgrey;
+            border-radius: 4px;
+            background-color: #2a2a2a;
+            color: whitesmoke;
+            font-family: "Microsoft YaHei UI", sans-serif;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: gainsboro;
+        }
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid darkgrey;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        .modal-btn {
+            background-color: dimgrey;
+            color: white;
+            border: 1px solid darkgrey;
+            border-radius: 5px;
+            padding: 8px 20px;
+            font-size: 14px;
+            font-family: "Microsoft YaHei UI", sans-serif;
+            cursor: pointer;
+        }
+        .modal-btn:hover {
+            background-color: #6b6c6c;
+            color: gainsboro;
+        }
+        .modal-btn.cancel {
+            background-color: #444;
+        }
+        .modal-btn.cancel:hover {
+            background-color: #555;
+        }
+        
+        /* 结果显示样式 */
+        .result-display {
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #8fd18f;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        /* 消息提示样式 */
+        .toast {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            padding: 12px 20px;
+            border-radius: 4px;
+            color: white;
+            font-family: "Microsoft YaHei UI", sans-serif;
+            font-size: 14px;
+            z-index: 2000;
+            display: none;
+        }
+        .toast.success {
+            background-color: #2e7d32;
+            border: 1px solid #4caf50;
+        }
+        .toast.error {
+            background-color: #b71c1c;
+            border: 1px solid #f44336;
+        }
+        .toast.warning {
+            background-color: #f57c00;
+            border: 1px solid #ff9800;
+        }
+        
+        /* 文件横幅样式 */
+        .file-banners {
+            margin-top: 20px;
+            margin-left: 300px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .file-banner {
+            background-color: #2a2a2a;
+            border: 1px solid darkgrey;
+            border-radius: 5px;
+            padding: 8px 12px;
+            color: whitesmoke;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .file-banner:hover {
+            background-color: #3a3a3a;
+        }
+        .file-banner-text {
+            font-family: "Microsoft YaHei UI", sans-serif;
+        }
+        .file-banner-close {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 0;
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .file-banner-close:hover {
+            color: white;
+        }
+{% endblock %}
+{% block content %}
+        <div class="chat-box" id="chat-box">
+            <div class="chat-box-header">
+                <div class="chat-box-title" id="chat-box-title"><b>A-I-G-Cases</b></div>
+                <div class="chat-box-subtitle" id="chat-box-subtitle">Please config LLM first. The platform will help you to generate cases with standard rules.</div>
+            </div>
+        </div>
+        <div class="input-container" id="input-container">
+            <textarea id="input-text" placeholder="Enter your needs or upload a API document here..."></textarea>
+            <div class="btns" id="btns">
+                <button id="api-key-btn" onclick="openConfigModal()">Config Key and Choose Model ></button>
+                <button id="upload-btn" onclick="document.getElementById('true-upload-btn').click()">Upload</button>
+                <button id="send-btn" onclick="sendRequest()">Send</button>
+            </div>
+        </div>
+        <input type="file" id="true-upload-btn" accept=".txt" style="display: none;">
+        
+        <!-- 文件横幅容器 -->
+        <div class="file-banners" id="file-banners"></div>
+        
+        <!-- 配置AI模态框 -->
+        <div class="modal-overlay" id="configModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <span>Config AI Settings</span>
+                    <button class="modal-close" onclick="closeConfigModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label">Base URL *</label>
+                        <input type="text" class="form-input" id="baseUrl" placeholder="Enter API base URL">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">API Key *</label>
+                        <input type="text" class="form-input" id="apiKey" placeholder="Enter API key">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Model *</label>
+                        <input type="text" class="form-input" id="model" placeholder="Enter model name">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="modal-btn cancel" onclick="closeConfigModal()">Cancel</button>
+                    <button class="modal-btn" onclick="verifyConfig()">Verify</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 结果显示模态框 -->
+        <div class="modal-overlay" id="resultModal">
+            <div class="modal-content" style="width: 800px;">
+                <div class="modal-header">
+                    <span id="resultModalTitle">AI Generated Content</span>
+                    <button class="modal-close" onclick="closeResultModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="result-display" id="resultContent"></div>
+                </div>
+                <div class="modal-footer">
+                    <button class="modal-btn cancel" onclick="closeResultModal()">Cancel</button>
+                    <button class="modal-btn" id="parseBtn" onclick="parseContent()" style="display: none;">Parse</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 消息提示 -->
+        <div class="toast" id="toast"></div>
+        
+        <br>
+        <br>
+        <br>
+        <br>
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/canvas.js') }}"></script>
+<script>
+// 全局变量
+let uploadedFile = null;
+let taskQueue = [];
+let isPolling = false;
+let currentFileId = null;
+
+// 页面加载完成后初始化
+document.addEventListener('DOMContentLoaded', function() {
+    // 文件上传事件
+    document.getElementById('true-upload-btn').addEventListener('change', function(e) {
+        handleFileUpload(e);
+    });
+    
+    // 模态框外部点击关闭
+    document.getElementById('configModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeConfigModal();
+        }
+    });
+    
+    document.getElementById('resultModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeResultModal();
+        }
+    });
+    
+    // 页面加载时恢复文件横幅
+    loadExistingFiles();
+});
+
+// 显示消息提示
+function showToast(message, type = 'success') {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.className = `toast ${type}`;
+    toast.style.display = 'block';
+    
+    setTimeout(() => {
+        toast.style.display = 'none';
+    }, 3000);
+}
+
+// 发送API请求的统一函数
+async function apiRequest(url, options = {}) {
+    try {
+        const response = await fetch(url, {
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            },
+            ...options
+        });
+        
+        const data = await response.json();
+        
+        if (!response.ok && response.status !== 202) {
+            throw new Error(data.message || `HTTP ${response.status}`);
+        }
+        
+        return { data, status: response.status };
+    } catch (error) {
+        console.error('API请求失败:', error);
+        throw error;
+    }
+}
+
+// 配置AI模态框相关函数
+async function openConfigModal() {
+    try {
+        // 请求准备配置信息
+        const response = await apiRequest('/ai/ai_help/prepare_config');
+        const configData = response.data.data;
+        
+        // 回显配置信息
+        document.getElementById('baseUrl').value = configData.base_url || '';
+        document.getElementById('apiKey').value = configData.api_key || '';
+        document.getElementById('model').value = configData.model || '';
+        
+        document.getElementById('configModal').style.display = 'flex';
+        
+        if (configData.base_url || configData.api_key || configData.model) {
+            showToast('已回显先前配置信息', 'success');
+        }
+    } catch (error) {
+        showToast(`获取配置信息失败: ${error.message}`, 'error');
+        // 即使获取失败也要显示模态框
+        document.getElementById('configModal').style.display = 'flex';
+    }
+}
+
+function closeConfigModal() {
+    document.getElementById('configModal').style.display = 'none';
+}
+
+async function verifyConfig() {
+    const baseUrl = document.getElementById('baseUrl').value.trim();
+    const apiKey = document.getElementById('apiKey').value.trim();
+    const model = document.getElementById('model').value.trim();
+    
+    if (!baseUrl || !apiKey || !model) {
+        showToast('请填写所有必填参数', 'error');
+        return;
+    }
+    
+    try {
+        const response = await apiRequest('/ai/ai_help/config_ai', {
+            method: 'POST',
+            body: JSON.stringify({
+                base_url: baseUrl,
+                api_key: apiKey,
+                model: model
+            })
+        });
+        
+        showToast(response.data.message, 'success');
+        closeConfigModal();
+    } catch (error) {
+        showToast(`配置验证失败: ${error.message}`, 'error');
+    }
+}
+
+// 文件上传处理
+function handleFileUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    
+    // 检查文件类型
+    if (!file.name.toLowerCase().endsWith('.txt')) {
+        showToast('只支持上传txt文件', 'error');
+        return;
+    }
+    
+    uploadedFile = file;
+    showToast(`文件 "${file.name}" 已选择，点击Send发送`, 'success');
+}
+
+// 发送请求
+async function sendRequest() {
+    const prompt = document.getElementById('input-text').value.trim();
+    
+    if (!prompt && !uploadedFile) {
+        showToast('请输入内容或上传文件', 'error');
+        return;
+    }
+    
+    try {
+        const formData = new FormData();
+        formData.append('prompt', prompt);
+        if (uploadedFile) {
+            formData.append('upload_file', uploadedFile);
+        }
+        
+        const response = await fetch('/ai/ai_help/request_ai_response', {
+            method: 'POST',
+            body: formData
+        });
+        
+        console.log('Response status:', response.status);
+        console.log('Response headers:', response.headers);
+        const responseText = await response.text();
+        console.log('Response text:', responseText);
+        
+        let result;
+        try {
+            result = JSON.parse(responseText);
+        } catch (e) {
+            console.error('JSON parse error:', e);
+            console.error('Response was:', responseText);
+            throw new Error(`Invalid JSON response: ${responseText.substring(0, 100)}...`);
+        }
+        
+        if (response.status === 202) {
+            // 开始轮询
+            const taskId = result.data.task_id;
+            showToast('请求已提交，正在生成内容...', 'success');
+            addToTaskQueue(taskId, 'request');
+            
+            // 清空输入框和文件
+            document.getElementById('input-text').value = '';
+            uploadedFile = null;
+            document.getElementById('true-upload-btn').value = '';
+        } else if (!response.ok) {
+            throw new Error(result.message);
+        }
+    } catch (error) {
+        showToast(`发送请求失败: ${error.message}`, 'error');
+    }
+}
+
+// 任务队列管理
+function addToTaskQueue(taskId, taskType) {
+    taskQueue.push({ taskId, taskType });
+    if (!isPolling) {
+        startPolling();
+    }
+}
+
+async function startPolling() {
+    if (isPolling || taskQueue.length === 0) return;
+    
+    isPolling = true;
+    
+    while (taskQueue.length > 0) {
+        const task = taskQueue[0];
+        const result = await pollTaskResult(task.taskId);
+        
+        if (result) {
+            // 任务完成，从队列中移除
+            taskQueue.shift();
+            handleTaskResult(result, task.taskType);
+        } else {
+            // 任务仍在进行中，等待3秒后继续轮询
+            await new Promise(resolve => setTimeout(resolve, 3000));
+        }
+    }
+    
+    isPolling = false;
+}
+
+async function pollTaskResult(taskId) {
+    try {
+        const response = await apiRequest(`/ai/ai_help/get_task_result?task_id=${taskId}`);
+        
+        if (response.status === 202) {
+            // 任务仍在进行中
+            return null;
+        }
+        
+        return { data: response.data, status: response.status };
+    } catch (error) {
+        console.error('轮询任务结果失败:', error);
+        showToast(`获取任务结果失败: ${error.message}`, 'error');
+        return { error: error.message };
+    }
+}
+
+function handleTaskResult(result, taskType) {
+    if (result.error) {
+        return;
+    }
+    
+    const { data, status } = result;
+    
+    if (!data.success) {
+        showToast(`任务失败: ${data.message}`, 'error');
+        return;
+    }
+    
+    if (taskType === 'request') {
+        handleRequestResult(data);
+    } else if (taskType === 'parse') {
+        handleParseResult(data);
+    }
+}
+
+function handleRequestResult(data) {
+    const resultData = data.data;
+    
+    // 显示结果模态框
+    document.getElementById('resultModalTitle').textContent = 'AI Generated Content';
+    document.getElementById('resultContent').textContent = resultData.content;
+    document.getElementById('parseBtn').style.display = 'inline-block';
+    currentFileId = resultData.id;
+    document.getElementById('resultModal').style.display = 'flex';
+    
+    // 处理文件横幅
+    if (resultData.old_file_id) {
+        removeFileBanner(resultData.old_file_id);
+    }
+    if (resultData.id) {
+        addFileBanner(resultData.id);
+    }
+    
+    showToast('AI内容生成完成', 'success');
+}
+
+function handleParseResult(data) {
+    const parseData = data.data;
+    
+    if (Array.isArray(parseData) && parseData.length > 0) {
+        // 有失败的用例，显示详情
+        document.getElementById('resultModalTitle').textContent = 'Parse Results - Failed Cases';
+        document.getElementById('resultContent').textContent = JSON.stringify(parseData, null, 2);
+        document.getElementById('parseBtn').style.display = 'none';
+        document.getElementById('resultModal').style.display = 'flex';
+        showToast(`解析完成，但有${parseData.length}个用例添加失败`, 'warning');
+    } else if (Array.isArray(parseData) && parseData.length === 0) {
+        // 全部成功
+        showToast('所有测试用例解析并添加成功', 'success');
+    } else {
+        // 其他情况
+        showToast(data.message || '解析完成', 'success');
+    }
+}
+
+// 文件横幅管理
+function addFileBanner(fileId) {
+    const bannersContainer = document.getElementById('file-banners');
+    const banner = document.createElement('div');
+    banner.className = 'file-banner';
+    banner.dataset.fileId = fileId;
+    banner.innerHTML = `
+        <span class="file-banner-text" onclick="previewFile('${fileId}')">Generated File ${fileId.substring(0, 8)}...</span>
+        <button class="file-banner-close" onclick="removeFileBanner('${fileId}')">&times;</button>
+    `;
+    bannersContainer.appendChild(banner);
+}
+
+function removeFileBanner(fileId) {
+    const banner = document.querySelector(`[data-file-id="${fileId}"]`);
+    if (banner) {
+        banner.remove();
+    }
+}
+
+// 预览文件
+async function previewFile(fileId) {
+    try {
+        const response = await apiRequest(`/ai/ai_help/preview_file?id=${fileId}`);
+        const fileData = response.data.data;
+        
+        document.getElementById('resultModalTitle').textContent = 'File Preview';
+        document.getElementById('resultContent').textContent = fileData.content;
+        document.getElementById('parseBtn').style.display = 'inline-block';
+        currentFileId = fileData.id;
+        document.getElementById('resultModal').style.display = 'flex';
+    } catch (error) {
+        showToast(`预览文件失败: ${error.message}`, 'error');
+    }
+}
+
+// 解析内容
+async function parseContent() {
+    if (!currentFileId) {
+        showToast('没有可解析的内容', 'error');
+        return;
+    }
+    
+    try {
+        const response = await apiRequest('/ai/ai_help/parse_and_add_to_db', {
+            method: 'POST',
+            body: JSON.stringify({
+                id: currentFileId
+            })
+        });
+        
+        if (response.status === 202) {
+            const taskId = response.data.data.task_id;
+            showToast('解析请求已提交，正在处理...', 'success');
+            addToTaskQueue(taskId, 'parse');
+            closeResultModal();
+        }
+    } catch (error) {
+        showToast(`解析请求失败: ${error.message}`, 'error');
+    }
+}
+
+// 结果模态框
+function closeResultModal() {
+    document.getElementById('resultModal').style.display = 'none';
+    currentFileId = null;
+}
+
+// 页面加载时恢复文件横幅
+async function loadExistingFiles() {
+    try {
+        const response = await apiRequest('/ai/ai_help/get_user_files');
+        if (response.data.success && response.data.data.length > 0) {
+            response.data.data.forEach(fileId => {
+                addFileBanner(fileId);
+            });
+            showToast(`恢复了${response.data.data.length}个文件`, 'success');
+        }
+    } catch (error) {
+        console.log('恢复文件列表失败:', error.message);
+        // 不显示错误提示，因为可能是第一次使用
+    }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,57 @@
+ {% extends "base.html" %}
+
+{% block title %}UItest Page - Apily{% endblock %}
+
+{% block extra_css %}
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.coming-soon-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 85px);
+    width: 100%;
+}
+
+.coming-soon-text {
+    color: whitesmoke;
+    font-size: 70px;
+    font-family: "Microsoft Himalaya", sans-serif;
+    text-align: center;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.coming-soon-text:hover {
+    color: darkgrey;
+    transform: scale(1.05);
+}
+{% endblock %}
+
+{% block content %}
+<canvas id="particleCanvas"></canvas>
+
+<div class="coming-soon-container">
+    <div class="coming-soon-text">
+        UItest is coming soon......
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/canvas.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        new GridParticleAnimation('particleCanvas', {
+            particleCount: 200,
+            gridSize: 4,
+            particleSpeed: 0.5
+        });
+    });
+</script>
+{% endblock %}

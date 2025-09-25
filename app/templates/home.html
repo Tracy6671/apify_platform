@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}Apily - homepage{% endblock %}
+
+{% block extra_css %}
+.huge-text {
+    width: 600px;
+    height: 300px;
+    margin-left: 25px;
+    margin-top: 360px;
+    color: whitesmoke;
+    font-size: 50px;
+    font-family: 等线, SimSun, sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    background-image: linear-gradient(to right, #5C5C5C, white);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.huge-text #DoYourAPITestLightly{
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin: 0;
+    :hover {
+        cursor: default;
+        color: darkgrey;
+    }
+}
+.huge-text #CollaborateWith{
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin: 0;
+    :hover {
+        cursor: default;
+        color: grey;
+    }
+}
+.huge-text #Intelligence{
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin: 0;
+    :hover {
+        cursor: default;
+        color: dimgrey;
+    }
+}
+.api-test-link {
+    display: block;
+    width: 270px;
+    height: 110px;
+    margin-right: 60px;
+    margin-bottom: 105px;
+    border-radius: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    background: linear-gradient(135deg, #333434 0%, #7F807F 100%);
+    color: white;
+    text-decoration: none;
+    border: 11px solid #11BE41;
+    overflow: hidden;
+    :hover {
+        cursor: pointer;
+        color: darkgrey;
+    }
+}
+#InterfaceTest {
+    margin: 0;
+}
+#Enter {
+    margin: 0;
+}
+.api-test-link {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 15px;
+    font-size: 70px;
+    font-family: "Microsoft Himalaya", sans-serif;
+}
+#Enter {
+    font-size: 40px;
+    margin-left: 200px;
+    text-decoration: none;
+}
+.center-container {
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+.about-us {
+    margin-top: 40px;
+    color: whitesmoke;
+    width: 96%;
+    border-top: 1px solid darkgrey;
+    margin-left: 2%;
+    margin-right: 2%;
+    padding: 15px;
+    font-family: "Times New Roman", Times, serif;
+    display: grid;
+    grid-template-rows: repeat(4,auto);
+}
+.about-us-title {
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    :hover {
+        cursor: default;
+        color: darkgrey;
+    }
+}
+.Author-and-Telephone {
+    font-size: 15px;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 120px;
+    :hover {
+        color: darkgrey;
+    }
+}
+.Address-and-Email {
+    font-size: 15px;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 50px;
+    :hover {
+        color: darkgrey;
+    }
+}
+.slogan {
+    font-size: 15px;
+    text-align: start;
+    :hover {
+        color: darkgrey;
+    }
+}
+.ai-help-link {
+    position: absolute;
+    cursor: pointer;
+    right: 75px;
+    top: 620px;
+    font-size: 17px;
+    color: white;
+    text-decoration: none;
+    font-family: "Times New Roman", Times, serif;
+}
+.ai-help-link:hover {
+    color: darkgrey;
+}
+{% endblock %}
+
+{% block content %}
+<div class="center-container">
+    <div class="huge-text">
+        <p id="DoYourAPITestLightly"><b>Do Your API Test Lightly</b></p>
+        <p id="CollaborateWith"><b>Collaborate with</b></p>
+        <p id="Intelligence"><b>Intelligence</b></p>
+    </div>
+    <a href="{{ url_for('api.api_test') }}" class="api-test-link">
+        <p id="InterfaceTest"><b>Interface Test</b></p>
+        <p id="Enter"><b>Enter</b></p>
+    </a>
+</div>
+<a href="{{ url_for('ai.ai_help') }}" class="ai-help-link">Go straight to AI help →</a>
+<div class="about-us">
+    <div class="about-us-title">
+        <b>About Us</b>
+    </div>
+    <div class="Author-and-Telephone">
+        <p>Author: Tracy</p>
+        <p>Telephone: +86 18328484139</p>
+    </div>
+    <div class="Address-and-Email">
+        <p>Address: Chengdu, China</p>
+        <p>Email: tracy6627lcx@gmail.com</p>
+    </div>
+    <div class="slogan">
+        <p>Try to work with us to achieve the best results in API testing!</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}<script src="{{ url_for('static', filename='js/canvas.js') }}"></script>{% endblock %}
